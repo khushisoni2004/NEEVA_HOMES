@@ -43,7 +43,7 @@ const slugify = (value: string) => value.toLowerCase().replace(/&/g, "and").repl
 const generatedProducts: Product[] = categories.filter((category) => ["living", "fabric-sofas", "bedroom", "dining", "office", "storage", "kids", "outdoor", "kitchens", "lighting", "decor"].includes(category.slug)).flatMap((category, categoryIndex) => (category.subcategories ?? []).flatMap((subcategory, subIndex) => {
   const names = demoNames[subcategory];
   if (!names) return [];
-  return names.map((name, itemIndex) => {
+  return names.slice(0, 3).map((name, itemIndex) => {
     const serial = `demo-${categoryIndex + 1}-${subIndex + 1}-${itemIndex + 1}`;
     const image = photo(imageIds[(categoryIndex * 3 + subIndex + itemIndex) % imageIds.length]);
     return { id: serial, slug: `${slugify(name)}-${slugify(subcategory)}-${category.slug}`, name: `${name} ${subcategory.replace(/s$/, "")}`, category: category.slug, subcategory, description: `A considered ${subcategory.toLowerCase()} concept with a distinctive, quietly modern silhouette. Demonstration catalogue entry; imagery and details require Neeva approval.`, material: materialSet[itemIndex], color: palette[itemIndex], style: styleSet[itemIndex], size: ["Compact", "Standard", "Large"][itemIndex % 3] ? [["Compact", "Standard", "Large"][itemIndex % 3]] : [], room: roomForCategory[category.slug] ?? [category.name], image, alternateImage: photo(imageIds[(categoryIndex * 3 + subIndex + itemIndex + 5) % imageIds.length]), alt: `Demonstration concept for ${subcategory.toLowerCase()}`, demo: true as const };

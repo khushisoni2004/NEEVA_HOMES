@@ -55,7 +55,9 @@ lib/
 
 **Homepage and catalogue update (4 Dec 2026):** replaced the single-image hero with an accessible four-still carousel using local @neevahomes photos; it rotates every 6.5 seconds, pauses on hover/focus, exposes direct slide buttons and respects reduced-motion. Homepage collection links now show the complete visible category index. Added five clearly marked DEMO concepts to supported furniture subcategories in living, sofas, bedroom, dining, office, storage, kids, outdoor, kitchen, lighting and decor. Generated records omit unverified dimensions and model links. Removed an orphan duplicate category page and added `.gitignore` for build outputs and secrets.
 
-**Latest verification:** `npm run lint` and `npm run build` pass; `npm run typecheck` passes after build-generated Next.js types are present. A direct browser session showed stale content at port 3000 despite the local production build containing updated routes, so the carousel and expanded API were not confirmed in that session. Per-product GLB assets remain unavailable; sample-model viewing is explicitly labeled and per-item 3D is setup-required.
+**Final polish:** hero slides now use distinct, wide Unsplash room imagery; @neevahomes image stills and their individual post links stay in the separate inspiration gallery. Category tiles use distinct cover images. Featured home cards now span seating, dining, bedroom and office. Category result queries now match both the selected category and subcategory; removed the older overlapping sample entries. The 67 populated browse options show five DEMO pieces apiece (335 total). Confirmed categories are labeled as demo catalogue until approved product assets replace the samples.
+
+**Latest verification:** `npm run lint`, `npm run typecheck`, and `npm run build` pass. Browser confirmed the four-slide hero, all 14 visible category links, and the corrected Living listing at 75 pieces (15 subcategories × 5 DEMO products); product cards have no prices. Per-product GLB assets remain unavailable; sample-model viewing is explicitly labeled and product-specific 3D remains setup-required.
 
 ## Decisions (simple Hinglish)
 

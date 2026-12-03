@@ -15,7 +15,7 @@ export const categories: Category[] = [
   {slug:"decor",name:"Decor & accents",description:"Finishing touches and accents for the home.",image:photo("photo-1598300056393-4aac492f4344"),confirmed:false,visible:true,order:11,subcategories:["Mirrors","Vases","Decorative objects","Rugs","Cushions"]},
   {slug:"custom",name:"Custom furniture",description:"Made-to-brief furniture enquiries.",image:photo("photo-1600566752355-35792bedcfea"),confirmed:false,visible:true,order:12,subcategories:["Custom sofas","Custom storage","Custom dining","Made-to-measure"]},
   {slug:"interior-services",name:"Interior design",description:"Interior design and consultation enquiries.",image:photo("photo-1600210492486-724fe5c67fb0"),confirmed:false,visible:true,order:13,subcategories:["Interior design","Room consultation","Space planning","Material selection"]},
-  {slug:"commercial",name:"Commercial projects",description:"Furniture and interior project enquiries.",image:photo("photo-1615874694520-474822394e73"),confirmed:false,visible:true,order:14,subcategories:["Hospitality","Workplace","Retail","Institutional"]},
+  {slug:"commercial",name:"Commercial projects",description:"Furniture and interior project enquiries.",image:photo("photo-1583847268964-b28dc8f51f92"),confirmed:false,visible:true,order:14,subcategories:["Hospitality","Workplace","Retail","Institutional"]},
 ];
 // Clearly marked demo catalogue concepts keep every browseable furniture option useful until approved product data is connected.
 const demoNames: Record<string, string[]> = {

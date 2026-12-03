@@ -16,7 +16,7 @@ const instagramImages=[
 ];
 export default async function HomePage(){
  const [products,categories,materials]=await Promise.all([getProducts(),getCategories(),getMaterials()]);
- const featuredProducts=products.filter(p=>["Armchairs","Dining tables","Beds","Office chairs"].includes(p.subcategory)).slice(0,4);
+ const featuredProducts=["Armchairs","Dining tables","Beds","Office chairs"].flatMap(subcategory=>{const product=products.find(item=>item.subcategory===subcategory);return product?[product]:[];});
  return <>
   <HeroCarousel />
   <section className="intro section-pad"><span className="eyebrow">The Neeva point of view</span><p>Home is not a style to follow.<br/><em>It is a feeling to find.</em></p><Link className="underlined-link" href="#craft">Discover our approach <span>↗</span></Link></section>

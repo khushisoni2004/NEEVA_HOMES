@@ -1,8 +1,10 @@
 # NEEVA HOMES
 
-Premium furniture catalogue and design lead-generation foundation. This is not a shop: there are no prices, cart, checkout or payment flows.
+A quiet-luxury furniture catalogue and design enquiry experience. NEEVA HOMES is a showroom and lead-generation site: it has no prices, cart, checkout, or payment flow.
 
 ## Run locally
+
+**Requirements:** Node.js 20.9 or newer and npm.
 
 ```bash
 npm install
@@ -10,40 +12,58 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`. Use Node.js 20.9+.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Configuration
-
-| Variable | Purpose |
-| --- | --- |
-| `DATA_SOURCE` | `json` (default), `rest`, or `supabase` (adapter setup is still required) |
-| `REST_API_BASE_URL` | Base URL for a compatible catalogue REST service |
-| `REST_API_TOKEN` | Optional server-side bearer token for that service |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Business WhatsApp number, digits with country code |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Business enquiry address |
-| `NEXT_PUBLIC_CONTACT_PHONE` | Business phone number |
-
-Missing contact details are shown as setup-required states. The REST adapter expects `/products`, `/categories`, and `/materials` responses matching the shared schemas. All server responses are validated with Zod. AI credentials and private photo storage are not configured; the AI Studio is informational only.
-
-## Current scope
-
-- Phase 1: editorial home, API-backed configurable furniture taxonomy (living, bedroom, dining, work, storage, kids, outdoor, kitchens, lighting, decor, custom, interior design and commercial), 201 clearly labeled DEMO catalogue concepts across 67 common furniture subcategories (three considered options per subcategory), search/filter, product detail, local wishlist and compare selection, enquiry setup disclosures, reduced-motion support. Categories without demo entries show an explicit collection setup state.
-- Homepage: a four-image wide editorial carousel from Unsplash is separate from the Instagram gallery. Selected still photographs from public @neevahomes posts are saved locally and link to their individual source posts. Instagram Reels and video posts are excluded.
-- Phase 2 proof of concept: the viewer loads GLB/GLTF on demand. Product pages clearly say “3D model setup required” when no verified model is attached. The homepage offers an on-demand Khronos Sheen Chair sample preview (CC0 1.0), labelled “Sample model · not a NEEVA product”; drag rotation works. No product-specific NEEVA models have been supplied yet, so the demo catalogue does not claim every product has a 3D view. `@google/model-viewer` loads only after the user opens a model preview.
-- Catalogue records and imagery are demonstration content. Replace them with approved NEEVA product data and licensed brand photography before launch. No dimensions are invented; sample material and care attributes are identified as demo.
-
-## Checks
+## Available commands
 
 ```bash
-npm run typecheck
-npm run lint
-npm run build
+npm run dev        # Start the local development server
+npm run lint       # Check ESLint rules
+npm run typecheck  # Check TypeScript types
+npm run build      # Create the production build
+npm run start      # Serve the production build locally
 ```
 
-## Asset pipeline for approved 3D models
+## What is included
 
-Upload product photos → create a model with an approved image-to-3D provider → export textured GLB → verify scale and dimensions against the real product → optimize the file → upload it to approved storage → attach the model URL to the product → publish only after admin approval. Never use a sample model as NEEVA furniture. No external asset-generation endpoint is assumed.
+- Editorial homepage with an automatic four-image room carousel, collection navigation, and a separate gallery of still images linking to their original NEEVA HOMES Instagram posts. Instagram videos and Reels are excluded.
+- Searchable and filterable furniture catalogue with 67 browse options and 201 clearly marked demo concepts (three per option), plus product pages, local wishlist, and compare controls.
+- No prices, cart, checkout, or payment UI. Product details avoid unverified dimensions and availability claims.
+- On-demand 3D preview proof of concept using a licensed Khronos sample model, clearly labelled as a sample and not a NEEVA product. Product-specific 3D previews require approved GLB/USDZ assets.
+- Responsive layout, keyboard focus styles, and reduced-motion support.
 
-## Phases
+All catalogue entries and editorial room imagery are demonstration content. Replace them with approved NEEVA product information and licensed brand photography before launch. The Instagram stills are separately stored in `public/images/instagram/` and link to their source posts.
 
-See [PROGRESS.md](./PROGRESS.md). Phase 3+ are intentionally not started pending the requested “continue to Phase N” instruction.
+## Data and environment
+
+Copy `.env.example` to `.env.local` for local overrides. No secrets are required for the default JSON catalogue.
+
+| Variable | Purpose | Default / current state |
+| --- | --- | --- |
+| `DATA_SOURCE` | Select catalogue adapter: `json`, `rest`, or `supabase` | `json` |
+| `REST_API_BASE_URL` | Base URL for a compatible REST catalogue | Not configured |
+| `REST_API_TOKEN` | Optional server-side bearer token for the REST catalogue | Not configured |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Business WhatsApp number, digits with country code | Not configured; enquiry CTA shows setup-required state |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Business enquiry email | Not configured; enquiry CTA shows setup-required state |
+| `NEXT_PUBLIC_CONTACT_PHONE` | Business phone number | Not configured |
+
+The JSON adapter serves seeded demo data through the app's `/api/products`, `/api/products/[slug]`, `/api/categories`, `/api/materials`, and `/api/search` routes. API responses are validated with shared Zod schemas. The REST adapter expects compatible `/products`, `/categories`, and `/materials` endpoints. The Supabase adapter is a future integration and currently reports that setup is required; it is not ready for production use.
+
+AI room analysis, secure photo storage, newsletter delivery, and real enquiry/contact destinations need service credentials and configuration. The site states when these are not configured; it does not simulate a successful submission or AI result.
+
+## Deploy to Vercel
+
+1. Import `khushisoni2004/NEEVA_HOMES` from GitHub into Vercel.
+2. Keep the project root at the repository root and use the detected Next.js framework settings.
+3. Add only the environment variables for services you have actually configured. The JSON catalogue can deploy without additional variables.
+4. Deploy the `main` branch, then check the homepage, a catalogue page, and `/api/products` on the deployment URL.
+
+The project is not considered fully configured for launch until approved product assets, business contact details, and any required service credentials have been added.
+
+## 3D asset workflow
+
+For approved product models: gather product photos → create a textured model with an approved provider → export GLB → verify real scale and dimensions → optimize → upload to approved storage → attach the model to its product → publish after approval. No external generation endpoint is assumed or called. Until product models are supplied, product pages show a setup-required state.
+
+## Current phase
+
+Phase 1 foundation and a Phase 2 viewer proof of concept are in this repository. Later phases (AR, room planner, AI studio, database/admin, and production asset replacement) have not been started. See [PROGRESS.md](./PROGRESS.md) for the checklist and current status.

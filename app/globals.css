@@ -83,6 +83,7 @@
 .hero-controls button span{width:7px;height:7px;border:1px solid currentColor;border-radius:50%;transition:all .25s}
 .hero-controls button[aria-pressed="true"] span{width:24px;border-radius:8px;background:var(--champagne);border-color:var(--champagne)}
 .hero-slide[aria-hidden="true"]{pointer-events:none}
+@media(hover:none){.hotspot>a{opacity:1;transform:none}}
 .category-card{min-height:280px}
 .category-subline{display:block;padding:5px 0 0;color:var(--muted);font-size:10px;letter-spacing:.02em}
 .category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}

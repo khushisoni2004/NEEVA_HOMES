@@ -1,0 +1,14 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { Product } from "@/lib/schemas/catalogue";
+import { Heart, Scale, Eye } from "lucide-react";
+
+function saved(key:string,id:string){try{return JSON.parse(localStorage.getItem(key)||"[]") as string[]}catch{return []}}
+export function ProductCard({product}:{product:Product}){
+  const [wish,setWish]=useState(false); const [compare,setCompare]=useState(false); const [message,setMessage]=useState("");
+  useEffect(()=>{setWish(saved("neeva-wishlist",product.id).includes(product.id));setCompare(saved("neeva-compare",product.id).includes(product.id))},[product.id]);
+  function toggle(key:string,current:boolean,setter:(v:boolean)=>void){const list=saved(key,product.id);if(current){localStorage.setItem(key,JSON.stringify(list.filter(x=>x!==product.id)));setter(false)}else if(key==="neeva-compare"&&list.length>=3){setMessage("Compare up to three pieces at a time.")}else{localStorage.setItem(key,JSON.stringify([...list,product.id]));setter(true)}}
+  return <article className="product-card"><div className="product-image-wrap" onPointerMove={e=>{if(e.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;e.currentTarget.style.transform=`perspective(900px) rotateX(${-y*10}deg) rotateY(${x*12}deg) translateY(-2px)`}} onPointerLeave={e=>{e.currentTarget.style.transform=""}}><Link href={`/products/${product.slug}`} aria-label={`View ${product.name}`}><Image className="product-image primary-image" src={product.image} alt={product.alt} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"/><Image className="product-image alternate-image" src={product.alternateImage||product.image} alt="" fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"/></Link><span className="demo-tag">DEMO</span><div className="card-actions"><button onClick={()=>toggle("neeva-wishlist",wish,setWish)} aria-label={wish?"Remove from wishlist":"Add to wishlist"} aria-pressed={wish}><Heart size={17} fill={wish?"currentColor":"none"}/></button><button onClick={()=>toggle("neeva-compare",compare,setCompare)} aria-label={compare?"Remove from compare":"Add to compare"} aria-pressed={compare}><Scale size={17}/></button></div><Link className="quick-view" href={`/products/${product.slug}`}><Eye size={16}/> View piece</Link></div><div className="product-meta"><div><Link href={`/products/${product.slug}`} className="product-name">{product.name}</Link><p>{product.material.join(" · ")}</p></div><span className="product-arrow" aria-hidden="true">↗</span></div>{message&&<p className="inline-note" role="status">{message}</p>}</article>
+}

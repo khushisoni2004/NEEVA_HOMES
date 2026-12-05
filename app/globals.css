@@ -209,3 +209,81 @@ section.section-pad{padding:clamp(64px,6.7vw,94px) clamp(24px,6.5vw,96px)}
   .product-detail{padding-inline:18px}
   .site-footer{padding-inline:18px}
 }
+
+/* Reference direction: a quiet charcoal showroom with warm brass details. */
+:root{
+  --white:#1b1b1a;
+  --ivory:#232321;
+  --sand:#34312c;
+  --charcoal:#f0ece5;
+  --walnut:#b58a58;
+  --champagne:#c5a36f;
+  --line:rgba(231,220,201,.16);
+  --muted:#b3aaa0;
+  color-scheme:dark;
+}
+body{background:#1b1b1a;color:#f0ece5}
+.site-header{background:#1b1b1a;border-color:var(--line)}
+.wordmark{color:#f0ece5}
+.wordmark small,.wordmark-home{color:#c5a36f}
+.main-nav{border-color:var(--line)}
+.nav-trigger,.icon-button{color:#f0ece5}
+.mega-menu{background:#222220;border-color:var(--line);box-shadow:0 20px 34px rgba(0,0,0,.28)}
+.mega-column h2,.mega-column a{color:#eee8df}
+.mega-column a:hover{color:#c5a36f}
+.mega-dismiss{background:rgba(0,0,0,.35)}
+.hero-shade{background:linear-gradient(90deg,rgba(18,18,17,.88) 0%,rgba(18,18,17,.63) 34%,rgba(18,18,17,.08) 76%)}
+.hero{color:#f5f0e8}
+.hero .eyebrow,.category-hero .eyebrow{color:#d4b27c}
+.hero-caption{color:#eee8df}
+.section-heading>p,.editorial-copy>p,.studio-section p,.custom-section p,.contact-section>p{color:#b6aea4}
+.editorial-split,.studio-section,.custom-section,.contact-section{background:#242422}
+.testimonial-section{background:#1b1b1a;color:#f0ece5}
+.room-section .room-overlay{background:rgba(15,15,14,.46)}
+.button-dark{background:#b58a58;color:#181716}
+.button-dark:hover{background:#c5a36f;color:#181716}
+.button-outline{border-color:rgba(230,218,198,.55);color:#f0ece5}
+.button-outline:hover{background:#b58a58;border-color:#b58a58;color:#181716}
+.button-light{background:#eee8df;color:#211f1c;border-color:transparent}
+.category-hero-shade{background:linear-gradient(90deg,rgba(26,26,25,.94) 0%,rgba(26,26,25,.82) 30%,rgba(26,26,25,.22) 58%,rgba(26,26,25,0) 82%)}
+.category-hero h1{color:#f0ece5}
+.category-hero p{color:#ddd5ca}
+.breadcrumbs{color:#b3aaa0}
+.subcategories{background:#1b1b1a;border-color:var(--line)}
+.subcategories a{background:#272725;border-color:rgba(197,163,111,.24);color:#e7e0d6}
+.subcategories a:hover,.subcategories a.active{background:#b58a58;border-color:#b58a58;color:#171615}
+.filter-sidebar{border-color:var(--line)}
+.filter-group,.filter-group:last-of-type{border-color:var(--line)}
+.filter-group summary,.filter-option{color:#ded7ce}
+.filter-chevron{border-color:#ded7ce}
+.filter-mobile-trigger,.filter-sidebar.is-open{background:#242422;color:#f0ece5;border-color:var(--line)}
+.filter-option input{background:#1b1b1a;border-color:#8e857a}
+.filter-option input:checked{background:#b58a58;border-color:#b58a58}
+.search-field{color:#c9bda9;border-color:var(--line)}
+.search-field input{color:#f0ece5}
+.search-field input::placeholder{color:#a79e92}
+.select-wrap select{background:#242422;border-color:var(--line);color:#e7e0d6}
+.filter-mobile-done{background:#b58a58;color:#171615}
+.category-setup-state p,.product-description,.detail-block>p,.enquiry-block>p{color:#b6aea4}
+.product-detail,.product-info{color:#f0ece5}
+.dimensions span{color:#c3baae}
+.dimensions b{color:#f0ece5}
+.viewer-modal{background:#242422;color:#f0ece5}
+.viewer-setup,.model-frame{background:#1b1b1a;color:#b6aea4}
+.setup-note{background:#2b2b28;border-color:var(--line);color:#d2c9bd}
+.sample-model-cta>span,.model-credit{color:#b6aea4}
+.model-credit a,.footer-col li a:hover{color:#d4b27c}
+.site-footer{background:#171716;color:#eee8df}
+.footer-col h2{color:#f0ece5}
+.footer-col li a,.footer-contact-line{color:#c8c0b5!important}
+.footer-col h2{color:#d4b27c}
+.footer-contact-line svg{color:#d4b27c}
+.newsletter-setup{border-color:var(--line);color:#bbb2a7}
+.newsletter-setup button{background:#b58a58;color:#171615}
+.footer-social,.footer-bottom{border-color:var(--line);color:#b6aea4}
+.footer-brand{color:#f0ece5!important}
+.social-gallery{background:#20201e}
+.social-image-credit{color:#b6aea4}
+.social-image-credit a{color:#d4b27c}
+::selection{background:#b58a58;color:#171615}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
